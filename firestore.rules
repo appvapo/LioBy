@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(userId) { return isSignedIn() && request.auth.uid == userId; }
+
+    // Each authenticated user fully owns their subtree
+    match /users/{userId} {
+      // Allow the user to create their profile doc, read it, update it, or delete it
+      allow read, create, update, delete: if isOwner(userId);
+
+      // Children managed by the same user
+      match /children/{childId} {
+        // Full CRUD on their own children (add, rename, delete)
+        allow read, create, update, delete: if isOwner(userId);
+
+        // All nested data under a child (suivi_events, treatments, treatment_checks, appointments, ...)
+        // Give the owner full CRUD so they can add, view, edit or delete the child’s data.
+        match /{subcollName=**}/{docId} {
+          allow read, create, update, delete: if isOwner(userId);
+        }
+      }
+
+      // If you ever add other subcollections directly under /users/{userId},
+      // they will also be owned by that same user:
+      match /{anySub=**}/{anyDoc} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+    }
+
+    // Tips (astuces): public read, no client-side writes
+    match /tips/{tipId} {
+      allow read: if true;
+      allow create, update, delete: if false;
+    }
+  }
+}

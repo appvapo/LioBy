@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "37055864242",
+    "project_id": "lioby-2302b",
+    "storage_bucket": "lioby-2302b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:37055864242:android:17876d8cb7a72caeec18ab",
+        "android_client_info": {
+          "package_name": "com.lioby.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "37055864242-rgt9jfqu24a6lk3t77j5m2cjinnkfs77.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAbs1rmNwrv8qa-fc6XVfQRt8XV-Sm1AlQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "37055864242-rgt9jfqu24a6lk3t77j5m2cjinnkfs77.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "37055864242-872f91s0eq31v6sdvuua6fa52mrpf83d.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mycompany.CounterApp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
